@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Braided River Worlds — Tarapirohe's Braided River Worlds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-orange: #f97316;
+      --brand-orange-dark: #ea580c;
+      --brand-blue: #0284c7;
+      --brand-blue-light: #e0f2fe;
+      --brand-green: #16a34a;
+      --brand-green-dark: #15803d;
+      --brand-white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #15803d 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Strict Orange, Blue, Green, White Outer Decorative Frame */
+    .game-outer-frame {
+      background: #f97316;
+      border: 6px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 0 0 4px #ea580c;
+      border-radius: 28px;
+      padding: 12px;
+      width: 96vw;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .game-inner-border {
+      background: #16a34a;
+      border: 4px solid #ffffff;
+      border-radius: 20px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 68vh;
+      min-height: 320px;
+      background: #e0f2fe;
+      border: 4px solid #0284c7;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Custom Game Buttons */
+    .btn-game-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #c2410c, 0 8px 16px rgba(0, 0, 0, 0.2);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-game-orange:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .btn-game-orange:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #c2410c, 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-game-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0369a1;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-game-blue:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0369a1;
+    }
+
+    .btn-game-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #15803d;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-game-green:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #15803d;
+    }
+
+    /* Prominent High-Contrast Opening Screen PLAY / START Button */
+    @keyframes playBtnPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow:
+          0 0 0 5px #0369a1,
+          0 9px 0 #0c4a6e,
+          0 16px 32px rgba(3, 105, 161, 0.48),
+          0 0 26px rgba(255, 122, 0, 0.65);
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow:
+          0 0 0 6px #0284c7,
+          0 11px 0 #0c4a6e,
+          0 20px 38px rgba(3, 105, 161, 0.58),
+          0 0 38px rgba(255, 122, 0, 0.9);
+      }
+    }
+
+    .btn-play-hero {
+      min-width: clamp(250px, 34vw, 330px);
+      min-height: clamp(68px, 10vh, 86px);
+      padding: 14px 34px;
+      background: linear-gradient(180deg, #ff8c1a 0%, #ff7a00 52%, #e05600 100%);
+      border: 5px solid #ffffff;
+      border-radius: 26px;
+      color: #ffffff;
+      text-shadow: 0 3px 0 #0c4a6e, 0 5px 10px rgba(12, 74, 110, 0.45);
+      animation: playBtnPulse 2.2s infinite ease-in-out;
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-play-hero:hover {
+      animation: none;
+      filter: brightness(1.08);
+      transform: translateY(-3px) scale(1.045);
+      box-shadow:
+        0 0 0 6px #0284c7,
+        0 12px 0 #0c4a6e,
+        0 22px 40px rgba(3, 105, 161, 0.65),
+        0 0 42px rgba(255, 122, 0, 0.95);
+    }
+    .btn-play-hero:active {
+      animation: none;
+      transform: translateY(6px) scale(0.985);
+      box-shadow:
+        0 0 0 5px #0369a1,
+        0 3px 0 #0c4a6e,
+        0 8px 16px rgba(3, 105, 161, 0.45);
+    }
+    .btn-play-hero:focus-visible {
+      outline: 4px solid #4ade80;
+      outline-offset: 6px;
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-warning {
+      animation: pulseWarning 1s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+
+  <!-- OUTER ORANGE, WHITE, GREEN & BLUE FRAME -->
+  <div class="game-outer-frame">
+   
+    <!-- Top Header Bar -->
+    <header class="bg-white border-4 border-sky-600 rounded-2xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-3">
+        <!-- Cute Vector Tarapirohe Emblem -->
+        <div class="w-10 h-10 rounded-full bg-sky-100 border-2 border-orange-500 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-8 h-8">
+            <ellipse cx="32" cy="36" rx="18" ry="11" fill="#94a3b8"/>
+            <path d="M18 33 Q32 22 46 33" fill="#64748b"/>
+            <circle cx="44" cy="26" r="8" fill="#1e293b"/>
+            <circle cx="46" cy="25" r="2" fill="#ffffff"/>
+            <polygon points="51,25 63,28 51,30" fill="#f97316"/>
+            <path d="M14 35 L4 28 L10 38 L4 44 L16 39 Z" fill="#64748b"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-2xl font-bold text-orange-600 leading-tight tracking-wide">
+            Braided River Worlds
+          </h1>
+          <p class="text-xs sm:text-sm font-bold text-sky-700">
+            Tarapirohe's Braided River Worlds — 24/11/26 by Emily and Gauri
+          </p>
+        </div>
+      </div>
+
+      <!-- Status & Audio Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="hudLevelBadge" class="hidden bg-green-600 text-white border-2 border-orange-400 px-3 py-1 rounded-xl font-display text-sm sm:text-base shadow-sm">
+          Level 1: Easy
+        </div>
+        <div id="hudWaveBadge" class="hidden bg-sky-600 text-white border-2 border-white px-3 py-1 rounded-xl font-display text-sm sm:text-base shadow-sm">
+          Cycle 1/2
+        </div>
+        <button id="audioToggleBtn" type="button" class="btn-game-blue px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer" title="Toggle River & Bird Sounds">
+          <span id="audioIcon">🔊</span>
+          <span id="audioLabel" class="hidden sm:inline">Sound On</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Inner Green Frame -->
+    <div class="game-inner-border">
+
+      <!-- Active Gameplay HUD Bar (Shown during gameplay) -->
+      <div id="gameplayHud" class="hidden bg-white border-4 border-orange-500 rounded-xl px-3 py-2 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+        <!-- Nest Health -->
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-xs font-extrabold text-green-700">
+            <span>🪺 NEST &amp; EGGS HEALTH</span>
+            <span id="nestHpText">100%</span>
+          </div>
+          <div class="w-full h-4 bg-sky-100 rounded-full border-2 border-green-700 overflow-hidden p-0.5">
+            <div id="nestHpBar" class="h-full bg-green-500 rounded-full transition-all duration-200" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Phase Indicator -->
+        <div class="flex flex-col items-center justify-center text-center">
+          <span id="phaseTitle" class="font-display text-sm sm:text-base font-bold text-sky-700 uppercase tracking-wide">
+            River Calm — Guard the Nest
+          </span>
+          <span id="phaseSub" class="text-xs font-bold text-orange-600">
+            WASD / Arrows to Fly • SPACE to Swoop
+          </span>
+        </div>
+
+        <!-- Tarapirohe Health -->
+        <div class="flex flex-col gap-1">
+          <div class="flex justify-between text-xs font-extrabold text-orange-600">
+            <span>🐦 TARAPIROHE HEALTH</span>
+            <span id="birdHpText">100%</span>
+          </div>
+          <div class="w-full h-4 bg-sky-100 rounded-full border-2 border-orange-500 overflow-hidden p-0.5">
+            <div id="birdHpBar" class="h-full bg-orange-500 rounded-full transition-all duration-200" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Game Canvas Container -->
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Educational Pop-up Banner when River Lowers -->
+        <div id="factToast" class="hidden absolute top-3 left-1/2 -translate-x-1/2 w-[92%] max-w-2xl bg-white/95 border-4 border-orange-500 rounded-2xl px-4 py-2.5 shadow-xl z-20 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-orange-500 text-white font-display font-bold text-xl flex items-center justify-center shrink-0 border-2 border-sky-600">
+            !
+          </div>
+          <p class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">
+            "Tarapirohe nest on bare shingle islands because the water around them blocks predators like cats &amp; stoats."
+          </p>
+        </div>
+
+        <!-- Flood Warning Banner -->
+        <div id="floodBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 w-[90%] max-w-xl bg-sky-600/95 border-4 border-white rounded-2xl px-4 py-2 shadow-xl z-20 text-center animate-warning">
+          <p class="font-display text-sm sm:text-lg text-white tracking-wide">
+            🌊 ALPINE SNOWMELT FLOOD! Fly to the Nest &amp; HOLD SPACE to Hide!
+          </p>
+        </div>
+
+        <!-- Bush Damage Toast -->
+        <div id="bushWarning" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 bg-orange-600 text-white border-2 border-white rounded-full px-4 py-1 text-xs sm:text-sm font-bold shadow-lg z-20">
+          🌿 Ouch! Fly around the green bushes or your health goes down!
+        </div>
+
+        <!-- Touch / On-Screen Action Controls (Shown during active gameplay) -->
+        <div id="touchActionBar" class="hidden absolute bottom-3 right-3 flex items-center gap-2 z-20">
+          <button id="touchSwoopBtn" type="button" class="btn-game-orange font-display text-xs sm:text-sm px-3.5 py-2 rounded-2xl cursor-pointer shadow-lg">
+            ⚡ Swoop
+          </button>
+          <button id="touchHideBtn" type="button" class="btn-game-green font-display text-xs sm:text-sm px-3.5 py-2 rounded-2xl cursor-pointer shadow-lg">
+            🪺 Hold to Hide
+          </button>
+        </div>
+
+        <!-- OPENING / TITLE SCREEN OVERLAY -->
+        <div id="startOverlay" class="absolute inset-0 bg-sky-950/40 backdrop-blur-[2px] flex flex-col items-center justify-between px-3 py-2.5 sm:px-6 sm:py-4 z-30 overflow-y-auto">
+          <!-- Title Card -->
+          <div class="bg-white/95 border-4 border-orange-500 rounded-3xl px-4 py-2 sm:px-7 sm:py-3 text-center shadow-2xl max-w-2xl w-full shrink-0">
+            <span class="inline-block bg-green-600 text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full mb-0.5">
+              Aotearoa Braided River Conservation Game
+            </span>
+            <h2 class="text-xl sm:text-3xl font-bold text-orange-600 drop-shadow-sm leading-tight">
+              Tarapirohe's Braided River Worlds
+            </h2>
+            <p class="text-[11px] sm:text-xs font-bold text-sky-900 mt-0.5">
+              Protect Tarapirohe's eggs on the shingle island from alpine floods &amp; predators across all 3 levels!
+            </p>
+          </div>
+
+          <!-- Prominent Centerpiece PLAY / START Button & Difficulty Selector -->
+          <div class="flex flex-col items-center justify-center gap-2.5 my-1.5 shrink-0">
+            <button id="startBtn" type="button" aria-label="Play Braided River Worlds" class="btn-play-hero font-display flex items-center justify-center gap-3 tracking-wider select-none">
+              <span class="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-sky-900 border-2 border-white text-white text-lg sm:text-2xl shadow-inner shrink-0">
+                ▶
+              </span>
+              <span class="flex flex-col items-start text-left leading-none">
+                <span class="text-2xl sm:text-4xl font-bold">PLAY GAME</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-sky-950 bg-white/95 px-2 py-0.5 rounded-full mt-1 tracking-normal shadow-xs">
+                  Click, Tap, or Press ENTER
+                </span>
+              </span>
+            </button>
+
+            <div class="flex items-center gap-1.5 bg-white/95 border-3 border-sky-600 rounded-2xl p-1 shadow-lg">
+              <span class="text-[11px] sm:text-xs font-extrabold text-sky-900 pl-2 pr-1">Difficulty:</span>
+              <button type="button" data-level="0" class="level-select-btn px-3 py-1 rounded-xl font-display text-xs sm:text-sm font-bold bg-green-600 text-white cursor-pointer">
+                1. Easy
+              </button>
+              <button type="button" data-level="1" class="level-select-btn px-3 py-1 rounded-xl font-display text-xs sm:text-sm font-bold text-sky-800 hover:bg-sky-100 cursor-pointer">
+                2. Medium
+              </button>
+              <button type="button" data-level="2" class="level-select-btn px-3 py-1 rounded-xl font-display text-xs sm:text-sm font-bold text-sky-800 hover:bg-sky-100 cursor-pointer">
+                3. Hard
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact How to Play Cards (Orange, Blue, Green, White) -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 max-w-3xl w-full shrink-0">
+            <div class="bg-white/95 border-3 border-sky-500 rounded-2xl px-2 py-1.5 sm:px-3 sm:py-2 text-center shadow-md">
+              <div class="font-display text-xs sm:text-sm text-sky-700 font-bold">🕹️ WASD / Arrows</div>
+              <p class="text-[10px] sm:text-xs text-slate-700 font-semibold leading-tight mt-0.5">
+                Fly smoothly &amp; steer around green bushes!
+              </p>
+            </div>
+            <div class="bg-white/95 border-3 border-orange-500 rounded-2xl px-2 py-1.5 sm:px-3 sm:py-2 text-center shadow-md">
+              <div class="font-display text-xs sm:text-sm text-orange-600 font-bold">⚡ Tap SPACE</div>
+              <p class="text-[10px] sm:text-xs text-slate-700 font-semibold leading-tight mt-0.5">
+                Swoop &amp; chirp to scare away predators!
+              </p>
+            </div>
+            <div class="bg-white/95 border-3 border-green-600 rounded-2xl px-2 py-1.5 sm:px-3 sm:py-2 text-center shadow-md">
+              <div class="font-display text-xs sm:text-sm text-green-700 font-bold">🪺 Hold SPACE</div>
+              <p class="text-[10px] sm:text-xs text-slate-700 font-semibold leading-tight mt-0.5">
+                Rescue &amp; hide the nest when mountains melt!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL CLEAR OVERLAY (Between Levels 1 -> 2 and 2 -> 3) -->
+        <div id="levelClearOverlay" class="hidden absolute inset-0 bg-sky-950/55 backdrop-blur-xs flex items-center justify-center p-4 z-30">
+          <div class="bg-white border-4 border-green-600 rounded-3xl p-5 sm:p-7 max-w-lg w-full text-center shadow-2xl flex flex-col items-center gap-3">
+            <span class="bg-orange-500 text-white font-display text-xs sm:text-sm px-3 py-1 rounded-full uppercase tracking-wider">
+              Shingle Island Protected!
+            </span>
+            <h2 id="levelClearTitle" class="text-2xl sm:text-3xl font-bold text-green-700">
+              Level 1: Easy Complete!
+            </h2>
+            <p id="levelClearDesc" class="text-xs sm:text-sm font-bold text-sky-900">
+              Awesome flying! Get ready for the next stage.
+            </p>
+            <div class="bg-sky-50 border-3 border-orange-500 rounded-2xl p-3.5 text-left w-full shadow-inner">
+              <div id="levelFactHeading" class="font-display text-xs sm:text-sm font-bold text-orange-600 mb-1">
+                Tarapirohe Conservation Fact
+              </div>
+              <p id="levelFactBody" class="text-xs sm:text-sm font-semibold text-sky-950 leading-snug">
+                Tarapirohe nest on bare shingle islands surrounded by flowing river channels.
+              </p>
+            </div>
+            <button id="nextLevelBtn" type="button" class="btn-game-orange font-display text-base sm:text-xl px-7 py-3 rounded-2xl mt-1 cursor-pointer">
+              Start Next Level ➔
+            </button>
+          </div>
+        </div>
+
+        <!-- VICTORY SCREEN OVERLAY ("YOU WIN!") -->
+        <div id="winOverlay" class="hidden absolute inset-0 pointer-events-auto flex flex-col items-center justify-between p-4 sm:p-6 z-30">
+          <div class="bg-white/95 border-4 border-orange-500 rounded-3xl px-6 py-4 text-center shadow-2xl max-w-lg w-full mt-1">
+            <span class="inline-block bg-green-600 text-white font-display text-xs sm:text-sm px-3 py-0.5 rounded-full uppercase tracking-wider mb-1">
+              All 3 Levels Completed!
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-bold text-orange-600 drop-shadow-sm tracking-wide">
+              YOU WIN!
+            </h2>
+            <p class="text-xs sm:text-sm font-extrabold text-sky-900 mt-1">
+              Tarapirohe has safely returned to the nest! All three eggs are safe from alpine floods and predators.
+            </p>
+          </div>
+
+          <button id="playAgainWinBtn" type="button" class="btn-game-green font-display text-base sm:text-xl px-7 py-3 rounded-2xl mb-2 cursor-pointer shadow-xl">
+            🔄 Play Again
+          </button>
+        </div>
+
+        <!-- GAME OVER OVERLAY -->
+        <div id="gameOverOverlay" class="hidden absolute inset-0 bg-sky-950/65 backdrop-blur-xs flex items-center justify-center p-4 z-30">
+          <div class="bg-white border-4 border-orange-600 rounded-3xl p-5 sm:p-7 max-w-md w-full text-center shadow-2xl flex flex-col items-center gap-3">
+            <div class="w-14 h-14 rounded-full bg-orange-100 border-3 border-orange-500 flex items-center justify-center text-3xl">
+              🪺
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-orange-600">
+              Try Again!
+            </h2>
+            <p id="gameOverReason" class="text-xs sm:text-sm font-bold text-sky-950 leading-snug">
+              The nest or Tarapirohe took too much damage.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+              <button id="retryLevelBtn" type="button" class="btn-game-orange font-display text-sm sm:text-base px-5 py-2.5 rounded-2xl cursor-pointer">
+                🔄 Retry Level
+              </button>
+              <button id="backToTitleBtn" type="button" class="btn-game-blue font-display text-sm sm:text-base px-5 py-2.5 rounded-2xl cursor-pointer">
+                🏠 Title Screen
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * BRAIDED RIVER WORLDS — Tarapirohe's Braided River Worlds
+     * Created by Emily and Gauri (24/11/26)
+     * Colors: Orange, Blue, Green, White
+     * ============================================================================
+     */
+
+    // --------------------------------------------------------------------------
+    // 1. CANVAS & RESPONSIVE SCALING SETUP
+    // --------------------------------------------------------------------------
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasContainer = document.getElementById('canvasContainer');
+
+    // Logical game world coordinate system (16:9)
+    const WORLD_W = 960;
+    const WORLD_H = 540;
+
+    // Offscreen pre-rendered shingle & river cobble texture for crisp, realistic terrain
+    const shingleCanvas = document.createElement('canvas');
+    shingleCanvas.width = WORLD_W;
+    shingleCanvas.height = WORLD_H;
+    const shingleCtx = shingleCanvas.getContext('2d');
+
+    function buildShingleTexture() {
+      const sctx = shingleCtx;
+      // Base dry sun-bleached greywacke gravel tone
+      const baseGrad = sctx.createLinearGradient(0, 195, 0, WORLD_H);
+      baseGrad.addColorStop(0, '#cbd5e1');
+      baseGrad.addColorStop(0.45, '#d6d3d1');
+      baseGrad.addColorStop(1, '#a8a29e');
+      sctx.fillStyle = baseGrad;
+      sctx.fillRect(0, 195, WORLD_W, WORLD_H - 195);
+
+      // Subtle silt & sandbar streaks
+      for (let i = 0; i < 45; i++) {
+        const sx = (i * 197) % WORLD_W;
+        const sy = 205 + ((i * 83) % (WORLD_H - 210));
+        sctx.fillStyle = i % 2 === 0 ? 'rgba(245, 245, 244, 0.35)' : 'rgba(120, 113, 108, 0.22)';
+        sctx.beginPath();
+        sctx.ellipse(sx, sy, 48 + (i % 40), 9 + (i % 8), (i % 5) * 0.08 - 0.2, 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      // Deterministic pseudo-random generator for thousands of rounded greywacke cobbles
+      let seed = 4219;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      const stonePalette = [
+        '#94a3b8', '#78716c', '#a8a29e', '#64748b',
+        '#d6d3d1', '#57534e', '#cbd5e1', '#8b857e'
+      ];
+
+      // Medium & large river cobbles with top-left sunlit rim & bottom-right shadow
+      for (let i = 0; i < 2400; i++) {
+        const px = rand() * WORLD_W;
+        const py = 198 + rand() * (WORLD_H - 200);
+        const rx = 2.2 + rand() * 5.2;
+        const ry = rx * (0.55 + rand() * 0.35);
+        const rot = rand() * Math.PI;
+        const col = stonePalette[Math.floor(rand() * stonePalette.length)];
+
+        sctx.save();
+        sctx.translate(px, py);
+        sctx.rotate(rot);
+
+        // Contact shadow
+        sctx.fillStyle = 'rgba(28, 25, 23, 0.26)';
+        sctx.beginPath();
+        sctx.ellipse(1.1, 1.3, rx, ry, 0, 0, Math.PI * 2);
+        sctx.fill();
+
+        // Stone body
+        sctx.fillStyle = col;
+        sctx.beginPath();
+        sctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        sctx.fill();
+
+        // Sunlit highlight speck
+        sctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        sctx.beginPath();
+        sctx.ellipse(-rx * 0.28, -ry * 0.28, rx * 0.42, ry * 0.32, 0, 0, Math.PI * 2);
+        sctx.fill();
+
+        sctx.restore();
+      }
+
+      // Fine grit & sand speckles
+      for (let i = 0; i < 3200; i++) {
+        const px = rand() * WORLD_W;
+        const py = 198 + rand() * (WORLD_H - 200);
+        sctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(41,37,36,0.24)';
+        sctx.fillRect(px, py, 1.5, 1.5);
+      }
+
+      // Weathered silver-grey alpine driftwood logs on the shingle bars
+      const logs = [
+        { x: 185, y: 465, len: 54, angle: -0.22 },
+        { x: 355, y: 222, len: 46, angle: 0.35 },
+        { x: 785, y: 485, len: 62, angle: -0.15 }
+      ];
+      logs.forEach(lg => {
+        sctx.save();
+        sctx.translate(lg.x, lg.y);
+        sctx.rotate(lg.angle);
+        sctx.fillStyle = 'rgba(28, 25, 23, 0.3)';
+        sctx.beginPath();
+        sctx.roundRect(-lg.len / 2 + 2, 3, lg.len, 7, 3);
+        sctx.fill();
+
+        const logGrad = sctx.createLinearGradient(0, -4, 0, 4);
+        logGrad.addColorStop(0, '#e7e5e4');
+        logGrad.addColorStop(0.5, '#a8a29e');
+        logGrad.addColorStop(1, '#57534e');
+        sctx.fillStyle = logGrad;
+        sctx.beginPath();
+        sctx.roundRect(-lg.len / 2, -4, lg.len, 7, 3);
+        sctx.fill();
+        sctx.restore();
+      });
+    }
+    buildShingleTexture();
+
+    function resizeCanvas() {
+      const rect = canvasContainer.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // --------------------------------------------------------------------------
+    // 2. PROCEDURAL WEB AUDIO ENGINE (Rushing River + Authentic Tern Calls)
+    // --------------------------------------------------------------------------
+    class BraidedRiverAudio {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.riverGain = null;
+        this.riverFilter = null;
+        this.initialized = false;
+        this.chirpTimer = null;
+      }
+
+      init() {
+        if (this.initialized) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+
+          // Create continuous natural pink-ish noise buffer for flowing river water
+          const bufferSize = this.ctx.sampleRate * 3;
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+            b6 = white * 0.115926;
+          }
+
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
+
+          // Bandpass filter shaped like rushing shingle-bed rapids
+          this.riverFilter = this.ctx.createBiquadFilter();
+          this.riverFilter.type = 'bandpass';
+          this.riverFilter.frequency.value = 340;
+          this.riverFilter.Q.value = 0.75;
+
+          this.riverGain = this.ctx.createGain();
+          this.riverGain.gain.value = 0.09;
+
+          whiteNoise.connect(this.riverFilter);
+          this.riverFilter.connect(this.riverGain);
+          this.riverGain.connect(this.ctx.destination);
+          whiteNoise.start(0);
+
+          this.initialized = true;
+          this.startAmbientChirps();
+        } catch (err) {
+          console.warn('AudioContext unavailable:', err);
+        }
+      }
+
+      resume() {
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      toggleMute() {
+        this.init();
+        this.resume();
+        this.muted = !this.muted;
+        if (this.riverGain && this.ctx) {
+          this.riverGain.gain.setTargetAtTime(this.muted ? 0 : 0.09, this.ctx.currentTime, 0.1);
+        }
+        return this.muted;
+      }
+
+      setRiverIntensity(level) {
+        if (!this.initialized || this.muted || !this.ctx) return;
+        const targetGain = 0.055 + level * 0.13;
+        const targetFreq = 250 + level * 420;
+        this.riverGain.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.25);
+        this.riverFilter.frequency.setTargetAtTime(targetFreq, this.ctx.currentTime, 0.25);
+      }
+
+      playChirp(type = 'normal') {
+        if (!this.initialized || this.muted || !this.ctx) return;
+        this.resume();
+        const now = this.ctx.currentTime;
+
+        if (type === 'attack') {
+          // Sharp, rapid Tarapirohe staccato "ki-ki-ki!" alarm call
+          [0, 0.08, 0.16].forEach((offset) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(3400, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(1950, now + offset + 0.065);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.linearRampToValueAtTime(0.14, now + offset + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.07);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.075);
+          });
+        } else if (type === 'hide') {
+          // Gentle protective nest chirp
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1850, now);
+          osc.frequency.exponentialRampToValueAtTime(2450, now + 0.16);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.1, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (type === 'hurt') {
+          // Low warning thud + alarm call
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'win') {
+          // Joyful ascending tern trill
+          const notes = [1760, 2217, 2637, 3520];
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            const t = now + idx * 0.11;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.11, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.24);
+          });
+        } else {
+          // Ambient distant braided river tern call
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(2650, now);
+          osc.frequency.exponentialRampToValueAtTime(2150, now + 0.09);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        }
+      }
+
+      startAmbientChirps() {
+        if (this.chirpTimer) clearInterval(this.chirpTimer);
+        this.chirpTimer = setInterval(() => {
+          if (!this.muted && Math.random() < 0.45) {
+            this.playChirp('normal');
+          }
+        }, 3800);
+      }
+    }
+
+    const audio = new BraidedRiverAudio();
+
+    // --------------------------------------------------------------------------
+    // 3. LEVEL DEFINITIONS & CONSERVATION FACTS
+    // --------------------------------------------------------------------------
+    const LEVELS = [
+      {
+        index: 0,
+        name: 'Level 1: Easy',
+        cycles: 2,
+        calmDuration: 11.0,
+        floodDuration: 6.5,
+        lowDuration: 12.5,
+        predatorSpeed: 54,
+        predatorSpawnInterval: 4.8,
+        predatorTypes: ['stoat', 'cat'],
+        floodDamageRate: 12,
+        bushCount: 4,
+        factHeading: 'Why Shingle Islands Matter',
+        factBody: 'Tarapirohe (Black-fronted terns) nest directly on bare river gravel islands because surrounding water channels form a natural moat against cats, stoats, and hedgehogs.'
+      },
+      {
+        index: 1,
+        name: 'Level 2: Medium',
+        cycles: 2,
+        calmDuration: 9.5,
+        floodDuration: 7.5,
+        lowDuration: 14.0,
+        predatorSpeed: 74,
+        predatorSpawnInterval: 3.7,
+        predatorTypes: ['stoat', 'cat', 'gull'],
+        floodDamageRate: 16,
+        bushCount: 6,
+        factHeading: 'Alpine Snowmelt & Changing Channels',
+        factBody: 'When warm spring winds melt snow on the Southern Alps, braided rivers surge rapidly and carve brand-new shingle channels—putting low-lying nests at risk of flooding.'
+      },
+      {
+        index: 2,
+        name: 'Level 3: Hard',
+        cycles: 3,
+        calmDuration: 8.5,
+        floodDuration: 8.0,
+        lowDuration: 15.0,
+        predatorSpeed: 94,
+        predatorSpawnInterval: 2.9,
+        predatorTypes: ['stoat', 'cat', 'gull'],
+        floodDamageRate: 21,
+        bushCount: 8,
+        factHeading: 'Invasive Weeds & Predators',
+        factBody: 'When river flows drop low, invasive weeds like lupins and broom spread across shingle bars, giving predators cover to sneak up on Tarapirohe colonies.'
+      }
+    ];
+
+    // --------------------------------------------------------------------------
+    // 4. GAME STATE & ENTITIES
+    // --------------------------------------------------------------------------
+    const STATE = {
+      screen: 'START', // 'START', 'PLAYING', 'LEVEL_CLEAR', 'WIN', 'GAMEOVER'
+      selectedLevel: 0,
+      currentLevel: 0,
+      cycle: 1,
+      phase: 'CALM', // 'CALM', 'FLOOD', 'LOW'
+      phaseTimer: 0,
+      waterLevel: 0.45, // 0.12 = low water, 0.45 = normal, 0.96 = alpine flood
+      targetWaterLevel: 0.45,
+      flowOffset: 0,
+      time: 0,
+
+      // Player Tarapirohe
+      bird: {
+        x: 480,
+        y: 235,
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        wingPhase: 0,
+        hp: 100,
+        maxHp: 100,
+        swoopTimer: 0,
+        swoopCooldown: 0,
+        isHiding: false,
+        hurtFlash: 0,
+        bushDamageCooldown: 0
+      },
+
+      // Nest & 3 Speckled Eggs on Central Shingle Island
+      nest: {
+        x: 480,
+        y: 342,
+        hp: 100,
+        maxHp: 100,
+        eggs: [
+          { dx: -11, dy: 2, rot: -0.25 },
+          { dx: 11, dy: 3, rot: 0.28 },
+          { dx: 0, dy: -4, rot: 0.05 }
+        ],
+        shieldAlpha: 0
+      },
+
+      predators: [],
+      predatorSpawnTimer: 2.0,
+      bushes: [],
+      particles: [],
+      chirpRings: [],
+
+      // Victory Celebration State
+      winAnimTimer: 0,
+      confetti: []
+    };
+
+    // Input Tracking
+    const keys = {
+      up: false,
+      down: false,
+      left: false,
+      right: false,
+      spaceHeld: false
+    };
+
+    // --------------------------------------------------------------------------
+    // 5. DOM REFERENCES & EVENT LISTENERS
+    // --------------------------------------------------------------------------
+    const startOverlay = document.getElementById('startOverlay');
+    const levelClearOverlay = document.getElementById('levelClearOverlay');
+    const winOverlay = document.getElementById('winOverlay');
+    const gameOverOverlay = document.getElementById('gameOverOverlay');
+    const gameplayHud = document.getElementById('gameplayHud');
+    const hudLevelBadge = document.getElementById('hudLevelBadge');
+    const hudWaveBadge = document.getElementById('hudWaveBadge');
+    const nestHpText = document.getElementById('nestHpText');
+    const nestHpBar = document.getElementById('nestHpBar');
+    const birdHpText = document.getElementById('birdHpText');
+    const birdHpBar = document.getElementById('birdHpBar');
+    const phaseTitle = document.getElementById('phaseTitle');
+    const phaseSub = document.getElementById('phaseSub');
+    const factToast = document.getElementById('factToast');
+    const floodBanner = document.getElementById('floodBanner');
+    const bushWarning = document.getElementById('bushWarning');
+    const touchActionBar = document.getElementById('touchActionBar');
+
+    // Audio Toggle Button
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const audioIcon = document.getElementById('audioIcon');
+    const audioLabel = document.getElementById('audioLabel');
+
+    audioToggleBtn.addEventListener('click', () => {
+      const muted = audio.toggleMute();
+      audioIcon.textContent = muted ? '🔇' : '🔊';
+      audioLabel.textContent = muted ? 'Muted' : 'Sound On';
+    });
+
+    // Difficulty Selector Buttons on Opening Screen
+    const levelSelectBtns = document.querySelectorAll('.level-select-btn');
+    levelSelectBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        STATE.selectedLevel = parseInt(btn.dataset.level, 10);
+        levelSelectBtns.forEach(b => {
+          const active = parseInt(b.dataset.level, 10) === STATE.selectedLevel;
+          b.className = active
+            ? 'level-select-btn px-3 py-1 rounded-xl font-display text-xs sm:text-sm font-bold bg-green-600 text-white cursor-pointer'
+            : 'level-select-btn px-3 py-1 rounded-xl font-display text-xs sm:text-sm font-bold text-sky-800 hover:bg-sky-100 cursor-pointer';
+        });
+      });
+    });
+
+    // Start Game Button (Explicit click handler + keyboard Enter support)
+    const startBtn = document.getElementById('startBtn');
+    startBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      audio.init();
+      audio.resume();
+      audio.playChirp('normal');
+      startLevel(STATE.selectedLevel);
+    });
+
+    // Next Level Button
+    document.getElementById('nextLevelBtn').addEventListener('click', () => {
+      audio.init();
+      audio.resume();
+      startLevel(STATE.currentLevel + 1);
+    });
+
+    // Retry Level Button
+    document.getElementById('retryLevelBtn').addEventListener('click', () => {
+      audio.init();
+      audio.resume();
+      startLevel(STATE.currentLevel);
+    });
+
+    // Back to Title Button
+    document.getElementById('backToTitleBtn').addEventListener('click', () => {
+      showScreen('START');
+    });
+
+    // Play Again from Win Screen
+    document.getElementById('playAgainWinBtn').addEventListener('click', () => {
+      audio.init();
+      audio.resume();
+      startLevel(0);
+    });
+
+    // On-screen touch action buttons
+    const touchSwoopBtn = document.getElementById('touchSwoopBtn');
+    const touchHideBtn = document.getElementById('touchHideBtn');
+
+    touchSwoopBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      triggerSwoop();
+    });
+
+    touchHideBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      keys.spaceHeld = true;
+    });
+    touchHideBtn.addEventListener('pointerup', () => {
+      keys.spaceHeld = false;
+    });
+    touchHideBtn.addEventListener('pointerleave', () => {
+      keys.spaceHeld = false;
+    });
+
+    // Pointer drag / tap steering on canvas for tablet/mouse accessibility
+    let pointerActive = false;
+    let pointerTarget = null;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (STATE.screen !== 'PLAYING') return;
+      pointerActive = true;
+      updatePointerTarget(e);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!pointerActive || STATE.screen !== 'PLAYING') return;
+      updatePointerTarget(e);
+    });
+    window.addEventListener('pointerup', () => {
+      pointerActive = false;
+      pointerTarget = null;
+    });
+
+    function updatePointerTarget(e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * WORLD_W;
+      const y = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+      pointerTarget = { x, y };
+    }
+
+    // Keyboard Controls (WASD, Arrows, Spacebar, Enter)
+    window.addEventListener('keydown', (e) => {
+      const code = e.code;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+        e.preventDefault();
+      }
+
+      if (STATE.screen === 'START' && (code === 'Enter' || code === 'Space')) {
+        audio.init();
+        audio.resume();
+        startLevel(STATE.selectedLevel);
+        return;
+      }
+
+      if (code === 'KeyW' || code === 'ArrowUp') keys.up = true;
+      if (code === 'KeyS' || code === 'ArrowDown') keys.down = true;
+      if (code === 'KeyA' || code === 'ArrowLeft') keys.left = true;
+      if (code === 'KeyD' || code === 'ArrowRight') keys.right = true;
+
+      if (code === 'Space' && STATE.screen === 'PLAYING') {
+        if (!keys.spaceHeld) {
+          triggerSwoop();
+        }
+        keys.spaceHeld = true;
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const code = e.code;
+      if (code === 'KeyW' || code === 'ArrowUp') keys.up = false;
+      if (code === 'KeyS' || code === 'ArrowDown') keys.down = false;
+      if (code === 'KeyA' || code === 'ArrowLeft') keys.left = false;
+      if (code === 'KeyD' || code === 'ArrowRight') keys.right = false;
+      if (code === 'Space') keys.spaceHeld = false;
+    });
+
+    // --------------------------------------------------------------------------
+    // 6. GAME FLOW & INITIALIZATION FUNCTIONS
+    // --------------------------------------------------------------------------
+    function showScreen(screenName) {
+      STATE.screen = screenName;
+      startOverlay.classList.toggle('hidden', screenName !== 'START');
+      levelClearOverlay.classList.toggle('hidden', screenName !== 'LEVEL_CLEAR');
+      winOverlay.classList.toggle('hidden', screenName !== 'WIN');
+      gameOverOverlay.classList.toggle('hidden', screenName !== 'GAMEOVER');
+
+      const playing = screenName === 'PLAYING';
+      gameplayHud.classList.toggle('hidden', !playing);
+      hudLevelBadge.classList.toggle('hidden', !playing);
+      hudWaveBadge.classList.toggle('hidden', !playing);
+      touchActionBar.classList.toggle('hidden', !playing);
+
+      if (!playing) {
+        factToast.classList.add('hidden');
+        floodBanner.classList.add('hidden');
+        bushWarning.classList.add('hidden');
+      }
+    }
+
+    function generateBushes(count) {
+      const bushes = [];
+      // Place green river shrubs & invasive lupin bushes away from the central nest
+      const candidateSpots = [
+        { x: 165, y: 265, r: 28 },
+        { x: 790, y: 268, r: 28 },
+        { x: 245, y: 430, r: 30 },
+        { x: 715, y: 428, r: 30 },
+        { x: 325, y: 255, r: 24 },
+        { x: 645, y: 255, r: 24 },
+        { x: 135, y: 385, r: 26 },
+        { x: 825, y: 385, r: 26 }
+      ];
+      for (let i = 0; i < Math.min(count, candidateSpots.length); i++) {
+        bushes.push({
+          ...candidateSpots[i],
+          swayOffset: Math.random() * Math.PI * 2,
+          hasFlowers: i % 2 === 0
+        });
+      }
+      return bushes;
+    }
+
+    function startLevel(levelIdx) {
+      const cfg = LEVELS[levelIdx];
+      STATE.currentLevel = levelIdx;
+      STATE.cycle = 1;
+      STATE.phase = 'CALM';
+      STATE.phaseTimer = cfg.calmDuration;
+      STATE.waterLevel = 0.45;
+      STATE.targetWaterLevel = 0.45;
+
+      // Reset Tarapirohe
+      STATE.bird.x = 480;
+      STATE.bird.y = 220;
+      STATE.bird.vx = 0;
+      STATE.bird.vy = 0;
+      STATE.bird.hp = 100;
+      STATE.bird.swoopTimer = 0;
+      STATE.bird.swoopCooldown = 0;
+      STATE.bird.isHiding = false;
+      STATE.bird.hurtFlash = 0;
+      STATE.bird.bushDamageCooldown = 0;
+
+      // Reset Nest
+      STATE.nest.hp = 100;
+      STATE.nest.shieldAlpha = 0;
+
+      // Clear entities
+      STATE.predators = [];
+      STATE.predatorSpawnTimer = 1.6;
+      STATE.particles = [];
+      STATE.chirpRings = [];
+      STATE.bushes = generateBushes(cfg.bushCount);
+
+      hudLevelBadge.textContent = cfg.name;
+      updateHud();
+      showScreen('PLAYING');
+    }
+
+    function triggerSwoop() {
+      const b = STATE.bird;
+      if (b.swoopCooldown > 0 || b.isHiding) return;
+      b.swoopTimer = 0.36;
+      b.swoopCooldown = 0.65;
+      audio.playChirp('attack');
+
+      // Expand visible sound-wave chirp ring
+      STATE.chirpRings.push({
+        x: b.x,
+        y: b.y,
+        r: 14,
+        maxR: 135,
+        alpha: 0.95
+      });
+
+      // Spawn orange/white feather burst particles
+      for (let i = 0; i < 10; i++) {
+        const ang = (Math.PI * 2 * i) / 10;
+        STATE.particles.push({
+          x: b.x,
+          y: b.y,
+          vx: Math.cos(ang) * (70 + Math.random() * 50),
+          vy: Math.sin(ang) * (70 + Math.random() * 50),
+          life: 0.45,
+          maxLife: 0.45,
+          color: i % 2 === 0 ? '#f97316' : '#ffffff',
+          size: 4
+        });
+      }
+
+      // Scare away any predator within swoop radius
+      STATE.predators.forEach(p => {
+        if (p.scared) return;
+        const dist = Math.hypot(p.x - b.x, p.y - b.y);
+        if (dist < 140) {
+          p.scared = true;
+          p.scareTimer = 2.5;
+          // Run back toward nearest edge
+          p.vx = p.x < WORLD_W / 2 ? -240 : 240;
+          p.vy = -45;
+        }
+      });
+    }
+
+    function spawnPredator() {
+      const cfg = LEVELS[STATE.currentLevel];
+      const type = cfg.predatorTypes[Math.floor(Math.random() * cfg.predatorTypes.length)];
+      const fromLeft = Math.random() < 0.5;
+      const startX = fromLeft ? -36 : WORLD_W + 36;
+      const startY = type === 'gull'
+        ? 115 + Math.random() * 95
+        : 270 + Math.random() * 175;
+
+      STATE.predators.push({
+        type,
+        x: startX,
+        y: startY,
+        vx: 0,
+        vy: 0,
+        speed: cfg.predatorSpeed * (type === 'gull' ? 1.15 : 1.0),
+        scared: false,
+        scareTimer: 0,
+        animPhase: Math.random() * Math.PI * 2,
+        attackCooldown: 0
+      });
+    }
+
+    function triggerWinScreen() {
+      STATE.winAnimTimer = 0;
+      STATE.confetti = [];
+      const brandColors = ['#f97316', '#0284c7', '#16a34a', '#ffffff'];
+      for (let i = 0; i < 85; i++) {
+        STATE.confetti.push({
+          x: Math.random() * WORLD_W,
+          y: -20 - Math.random() * 240,
+          vx: (Math.random() - 0.5) * 70,
+          vy: 75 + Math.random() * 95,
+          size: 6 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 6,
+          color: brandColors[i % brandColors.length]
+        });
+      }
+      audio.playChirp('win');
+      showScreen('WIN');
+    }
+
+    function triggerGameOver(reason) {
+      document.getElementById('gameOverReason').textContent = reason;
+      audio.playChirp('hurt');
+      showScreen('GAMEOVER');
+    }
+
+    function updateHud() {
+      const cfg = LEVELS[STATE.currentLevel];
+      hudWaveBadge.textContent = `Cycle ${STATE.cycle}/${cfg.cycles}`;
+
+      const nestPct = Math.max(0, Math.round(STATE.nest.hp));
+      nestHpText.textContent = `${nestPct}%`;
+      nestHpBar.style.width = `${nestPct}%`;
+      nestHpBar.className = `h-full rounded-full transition-all duration-200 ${
+        nestPct > 50 ? 'bg-green-500' : nestPct > 25 ? 'bg-orange-500' : 'bg-red-600'
+      }`;
+
+      const birdPct = Math.max(0, Math.round(STATE.bird.hp));
+      birdHpText.textContent = `${birdPct}%`;
+      birdHpBar.style.width = `${birdPct}%`;
+
+      if (STATE.phase === 'CALM') {
+        phaseTitle.textContent = 'River Calm — Guard the Nest';
+        phaseSub.textContent = 'WASD / Arrows to Fly • Tap SPACE to Swoop Predators';
+      } else if (STATE.phase === 'FLOOD') {
+        phaseTitle.textContent = '🌊 ALPINE SNOWMELT FLOOD!';
+        phaseSub.textContent = 'Fly to Nest & HOLD SPACE to Protect Eggs!';
+      } else if (STATE.phase === 'LOW') {
+        phaseTitle.textContent = '☀️ Low Water — Predators Crossing!';
+        phaseSub.textContent = 'Swoop Predators & Avoid Green Bushes!';
+      }
+    }
+
+    // --------------------------------------------------------------------------
+    // 7. MAIN SIMULATION UPDATE STEP
+    // --------------------------------------------------------------------------
+    function update(dt) {
+      STATE.time += dt;
+      STATE.flowOffset = (STATE.flowOffset + dt * (55 + STATE.waterLevel * 120)) % 200;
+
+      // Ambient title screen motion
+      if (STATE.screen === 'START') {
+        STATE.waterLevel = 0.45 + Math.sin(STATE.time * 0.9) * 0.08;
+        STATE.bird.wingPhase += dt * 9;
+        STATE.bird.x = 480 + Math.cos(STATE.time * 0.8) * 140;
+        STATE.bird.y = 185 + Math.sin(STATE.time * 1.6) * 22;
+        STATE.bird.facing = Math.sin(STATE.time * 0.8) < 0 ? 1 : -1;
+        return;
+      }
+
+      // Victory Celebration Animation ("YOU WIN!")
+      if (STATE.screen === 'WIN') {
+        STATE.winAnimTimer += dt;
+        STATE.waterLevel += (0.42 - STATE.waterLevel) * dt * 2;
+        // Tarapirohe glides gracefully down to the nest & nestles with the 3 eggs
+        const targetX = STATE.nest.x;
+        const targetY = STATE.nest.y - 12;
+        STATE.bird.x += (targetX - STATE.bird.x) * Math.min(1, dt * 3.2);
+        STATE.bird.y += (targetY - STATE.bird.y) * Math.min(1, dt * 3.2);
+        const distToNest = Math.hypot(targetX - STATE.bird.x, targetY - STATE.bird.y);
+        STATE.bird.wingPhase += dt * (distToNest > 15 ? 11 : 2.5);
+        STATE.bird.facing = 1;
+
+        STATE.confetti.forEach(c => {
+          c.x += c.vx * dt;
+          c.y += c.vy * dt;
+          c.rot += c.vrot * dt;
+          if (c.y > WORLD_H + 20) {
+            c.y = -15;
+            c.x = Math.random() * WORLD_W;
+          }
+        });
+        return;
+      }
+
+      if (STATE.screen !== 'PLAYING') return;
+
+      const cfg = LEVELS[STATE.currentLevel];
+
+      // 1. River Cycle Phase State Machine (CALM -> FLOOD -> LOW -> Next Cycle)
+      STATE.phaseTimer -= dt;
+      if (STATE.phaseTimer <= 0) {
+        if (STATE.phase === 'CALM') {
+          STATE.phase = 'FLOOD';
+          STATE.phaseTimer = cfg.floodDuration;
+          STATE.targetWaterLevel = 0.96;
+          floodBanner.classList.remove('hidden');
+          factToast.classList.add('hidden');
+        } else if (STATE.phase === 'FLOOD') {
+          STATE.phase = 'LOW';
+          STATE.phaseTimer = cfg.lowDuration;
+          STATE.targetWaterLevel = 0.14;
+          floodBanner.classList.add('hidden');
+          factToast.classList.remove('hidden');
+          // Spawn an immediate wave of predators when water drops
+          spawnPredator();
+          if (STATE.currentLevel >= 1) spawnPredator();
+        } else if (STATE.phase === 'LOW') {
+          factToast.classList.add('hidden');
+          if (STATE.cycle < cfg.cycles) {
+            STATE.cycle += 1;
+            STATE.phase = 'CALM';
+            STATE.phaseTimer = cfg.calmDuration;
+            STATE.targetWaterLevel = 0.45;
+          } else {
+            // Completed all cycles of current level!
+            if (STATE.currentLevel < LEVELS.length - 1) {
+              document.getElementById('levelClearTitle').textContent = `${cfg.name} Complete!`;
+              document.getElementById('levelClearDesc').textContent =
+                `Great job! Next up: ${LEVELS[STATE.currentLevel + 1].name}.`;
+              document.getElementById('levelFactHeading').textContent = cfg.factHeading;
+              document.getElementById('levelFactBody').textContent = cfg.factBody;
+              audio.playChirp('win');
+              showScreen('LEVEL_CLEAR');
+              return;
+            } else {
+              triggerWinScreen();
+              return;
+            }
+          }
+        }
+      }
+
+      // Smoothly interpolate river water level
+      STATE.waterLevel += (STATE.targetWaterLevel - STATE.waterLevel) * Math.min(1, dt * 1.6);
+      audio.setRiverIntensity(STATE.waterLevel);
+
+      // 2. Player Movement (WASD / Arrow Keys / Pointer)
+      const b = STATE.bird;
+      let moveX = 0;
+      let moveY = 0;
+      if (keys.left) moveX -= 1;
+      if (keys.right) moveX += 1;
+      if (keys.up) moveY -= 1;
+      if (keys.down) moveY += 1;
+
+      if (pointerActive && pointerTarget) {
+        const dx = pointerTarget.x - b.x;
+        const dy = pointerTarget.y - b.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 10) {
+          moveX = dx / d;
+          moveY = dy / d;
+        }
+      } else if (moveX !== 0 || moveY !== 0) {
+        const len = Math.hypot(moveX, moveY);
+        moveX /= len;
+        moveY /= len;
+      }
+
+      // Check if Tarapirohe is holding SPACE near the nest to shelter & rescue the eggs
+      const distToNest = Math.hypot(b.x - STATE.nest.x, b.y - STATE.nest.y);
+      const wasHiding = b.isHiding;
+      b.isHiding = keys.spaceHeld && distToNest < 78;
+
+      if (b.isHiding && !wasHiding) {
+        audio.playChirp('hide');
+      }
+
+      const maxSpeed = b.swoopTimer > 0 ? 440 : b.isHiding ? 110 : 285;
+      b.vx += (moveX * maxSpeed - b.vx) * Math.min(1, dt * 10);
+      b.vy += (moveY * maxSpeed - b.vy) * Math.min(1, dt * 10);
+
+      b.x = Math.max(36, Math.min(WORLD_W - 36, b.x + b.vx * dt));
+      b.y = Math.max(70, Math.min(WORLD_H - 42, b.y + b.vy * dt));
+
+      if (Math.abs(b.vx) > 8) {
+        b.facing = b.vx >= 0 ? 1 : -1;
+      }
+
+      b.wingPhase += dt * (b.isHiding ? 3 : b.swoopTimer > 0 ? 22 : 12);
+      if (b.swoopTimer > 0) b.swoopTimer -= dt;
+      if (b.swoopCooldown > 0) b.swoopCooldown -= dt;
+      if (b.hurtFlash > 0) b.hurtFlash -= dt;
+      if (b.bushDamageCooldown > 0) b.bushDamageCooldown -= dt;
+
+      // 3. Bush Obstacle Collision Check (Green bushes reduce Tarapirohe's health)
+      let touchingBush = false;
+      STATE.bushes.forEach(bush => {
+        const d = Math.hypot(b.x - bush.x, b.y - bush.y);
+        if (d < bush.r + 14) {
+          touchingBush = true;
+          // Gentle pushback away from bush center
+          const pushAng = Math.atan2(b.y - bush.y, b.x - bush.x);
+          b.vx += Math.cos(pushAng) * 260 * dt;
+          b.vy += Math.sin(pushAng) * 260 * dt;
+        }
+      });
+
+      if (touchingBush) {
+        bushWarning.classList.remove('hidden');
+        if (b.bushDamageCooldown <= 0) {
+          b.hp = Math.max(0, b.hp - 12);
+          b.hurtFlash = 0.35;
+          b.bushDamageCooldown = 0.75;
+          audio.playChirp('hurt');
+        }
+      } else {
+        bushWarning.classList.add('hidden');
+      }
+
+      // 4. Flood Nest Protection Logic
+      if (STATE.phase === 'FLOOD' && STATE.waterLevel > 0.72) {
+        if (b.isHiding) {
+          // Tarapirohe shields the nest from rising floodwaters!
+          STATE.nest.shieldAlpha = Math.min(1, STATE.nest.shieldAlpha + dt * 4);
+        } else {
+          STATE.nest.shieldAlpha = Math.max(0, STATE.nest.shieldAlpha - dt * 3);
+          STATE.nest.hp = Math.max(0, STATE.nest.hp - cfg.floodDamageRate * dt);
+        }
+      } else {
+        STATE.nest.shieldAlpha = Math.max(0, STATE.nest.shieldAlpha - dt * 3);
+      }
+
+      // 5. Predators Spawning & Movement
+      STATE.predatorSpawnTimer -= dt;
+      if (STATE.predatorSpawnTimer <= 0) {
+        // Predators spawn more frequently when water is low
+        const mult = STATE.phase === 'LOW' ? 0.72 : STATE.phase === 'FLOOD' ? 1.8 : 1.15;
+        STATE.predatorSpawnTimer = cfg.predatorSpawnInterval * mult;
+        if (STATE.predators.length < 4 + STATE.currentLevel) {
+          spawnPredator();
+        }
+      }
+
+      for (let i = STATE.predators.length - 1; i >= 0; i--) {
+        const p = STATE.predators[i];
+        p.animPhase += dt * 10;
+        if (p.attackCooldown > 0) p.attackCooldown -= dt;
+
+        if (p.scared) {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.scareTimer -= dt;
+          if (p.x < -80 || p.x > WORLD_W + 80 || p.scareTimer <= 0) {
+            STATE.predators.splice(i, 1);
+          }
+          continue;
+        }
+
+        // Move toward the central nest
+        const dx = STATE.nest.x - p.x;
+        const dy = STATE.nest.y - p.y;
+        const dist = Math.hypot(dx, dy);
+
+        // Ground predators move slower when river channels are deep
+        const waterSlowdown = (p.type !== 'gull' && STATE.waterLevel > 0.55) ? 0.55 : 1.0;
+        const effectiveSpeed = p.speed * waterSlowdown;
+
+        if (dist > 28) {
+          p.vx = (dx / dist) * effectiveSpeed;
+          p.vy = (dy / dist) * effectiveSpeed;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+        } else {
+          // Predator reached the nest!
+          if (!b.isHiding && p.attackCooldown <= 0) {
+            STATE.nest.hp = Math.max(0, STATE.nest.hp - 14);
+            p.attackCooldown = 1.25;
+            audio.playChirp('hurt');
+          }
+        }
+
+        // Direct swoop collision with Tarapirohe also scares predator away
+        const birdDist = Math.hypot(p.x - b.x, p.y - b.y);
+        if (b.swoopTimer > 0 && birdDist < 75) {
+          p.scared = true;
+          p.scareTimer = 2.5;
+          p.vx = p.x < WORLD_W / 2 ? -250 : 250;
+          p.vy = -50;
+        }
+      }
+
+      // 6. Visual Particles & Chirp Rings
+      for (let i = STATE.chirpRings.length - 1; i >= 0; i--) {
+        const ring = STATE.chirpRings[i];
+        ring.r += 340 * dt;
+        ring.alpha -= 2.2 * dt;
+        if (ring.alpha <= 0) STATE.chirpRings.splice(i, 1);
+      }
+
+      for (let i = STATE.particles.length - 1; i >= 0; i--) {
+        const pt = STATE.particles[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.life -= dt;
+        if (pt.life <= 0) STATE.particles.splice(i, 1);
+      }
+
+      // 7. Check Win / Loss Conditions
+      updateHud();
+
+      if (STATE.nest.hp <= 0) {
+        triggerGameOver('Oh no! The eggs in the nest were overwhelmed by floods or predators.');
+      } else if (STATE.bird.hp <= 0) {
+        triggerGameOver('Tarapirohe ran out of energy from hitting the bushes! Fly carefully around the green shrubs.');
+      }
+    }
+
+    // --------------------------------------------------------------------------
+    // 8. RENDERING PIPELINE (Aotearoa Braided River, Alps, Shingle, Bird, Nest)
+    // --------------------------------------------------------------------------
+    function render() {
+      ctx.save();
+      const scaleX = canvas.width / WORLD_W;
+      const scaleY = canvas.height / WORLD_H;
+      ctx.scale(scaleX, scaleY);
+
+      drawSkyAndSouthernAlps();
+      drawBraidedRiverAndShingle();
+      drawBushes();
+      drawNestAndEggs();
+      drawPredators();
+      drawTarapirohe();
+      drawEffects();
+
+      if (STATE.screen === 'WIN') {
+        drawWinCelebration();
+      }
+
+      ctx.restore();
+    }
+
+    function drawSkyAndSouthernAlps() {
+      // Crisp Blue Aotearoa Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 210);
+      skyGrad.addColorStop(0, '#0284c7');
+      skyGrad.addColorStop(0.55, '#38bdf8');
+      skyGrad.addColorStop(1, '#e0f2fe');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, WORLD_W, 215);
+
+      // Warm Alpine Sun
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.beginPath();
+      ctx.arc(135, 68, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(135, 68, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Soft Drifting Clouds
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      const cloudPositions = [
+        { x: (240 + STATE.time * 8) % (WORLD_W + 160) - 80, y: 55, s: 1.0 },
+        { x: (580 + STATE.time * 5) % (WORLD_W + 160) - 80, y: 42, s: 0.85 },
+        { x: (820 + STATE.time * 7) % (WORLD_W + 160) - 80, y: 72, s: 0.9 }
+      ];
+      cloudPositions.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 18 * c.s, 0, Math.PI * 2);
+        ctx.arc(c.x + 18 * c.s, c.y - 5 * c.s, 22 * c.s, 0, Math.PI * 2);
+        ctx.arc(c.x + 38 * c.s, c.y, 17 * c.s, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Snow-Capped Southern Alps (Kā Tiritiri o te Moana)
+      const peaks = [
+        { x1: -20, px: 110, py: 95, x2: 260 },
+        { x1: 180, px: 320, py: 72, x2: 470 },
+        { x1: 390, px: 540, py: 82, x2: 690 },
+        { x1: 610, px: 760, py: 68, x2: 910 },
+        { x1: 810, px: 930, py: 96, x2: 1020 }
+      ];
+
+      peaks.forEach(m => {
+        // Mountain Rock Slope
+        ctx.fillStyle = '#0369a1';
+        ctx.beginPath();
+        ctx.moveTo(m.x1, 205);
+        ctx.lineTo(m.px, m.py);
+        ctx.lineTo(m.x2, 205);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sunlit Snow Cap
+        const snowRatio = 0.42;
+        const sx1 = m.px + (m.x1 - m.px) * snowRatio;
+        const sy1 = m.py + (205 - m.py) * snowRatio;
+        const sx2 = m.px + (m.x2 - m.px) * snowRatio;
+        const sy2 = m.py + (205 - m.py) * snowRatio;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(m.px, m.py);
+        ctx.lineTo(sx1, sy1);
+        ctx.lineTo(m.px - 12, sy1 + 10);
+        ctx.lineTo(m.px + 6, sy1 - 4);
+        ctx.lineTo(m.px + 22, sy2 + 8);
+        ctx.lineTo(sx2, sy2);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // Green Foothills & River Terraces
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.moveTo(0, 205);
+      ctx.quadraticCurveTo(240, 178, 480, 196);
+      ctx.quadraticCurveTo(720, 212, WORLD_W, 184);
+      ctx.lineTo(WORLD_W, 212);
+      ctx.lineTo(0, 212);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawBraidedRiverAndShingle() {
+      // Draw pre-rendered realistic greywacke shingle river bed
+      ctx.drawImage(shingleCanvas, 0, 0);
+
+      // Braided Turquoise Glacial Water Channels
+      const wl = STATE.waterLevel;
+      const channelWidth = 28 + wl * 86;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Channel 1 (Upper Braid)
+      drawWaterBraid([
+        { x: -30, y: 245 },
+        { x: 240, y: 270 },
+        { x: 480, y: 242 },
+        { x: 730, y: 275 },
+        { x: WORLD_W + 30, y: 248 }
+      ], channelWidth);
+
+      // Channel 2 (Lower Braid weaving below the central nest island)
+      drawWaterBraid([
+        { x: -30, y: 435 },
+        { x: 260, y: 405 },
+        { x: 480, y: 448 },
+        { x: 710, y: 408 },
+        { x: WORLD_W + 30, y: 442 }
+      ], channelWidth * 1.05);
+
+      // Connecting Diagonal Braids
+      drawWaterBraid([
+        { x: 235, y: 270 },
+        { x: 295, y: 342 },
+        { x: 260, y: 405 }
+      ], channelWidth * 0.72);
+
+      drawWaterBraid([
+        { x: 725, y: 275 },
+        { x: 675, y: 345 },
+        { x: 710, y: 408 }
+      ], channelWidth * 0.72);
+
+      // Floodwater surge over the central shingle bar when waterLevel > 0.70
+      if (wl > 0.65) {
+        const floodAlpha = Math.min(0.75, (wl - 0.65) * 2.2);
+        ctx.fillStyle = `rgba(2, 132, 199, ${floodAlpha})`;
+        ctx.fillRect(0, 225, WORLD_W, WORLD_H - 225);
+
+        // White rushing flood foam lines
+        ctx.strokeStyle = `rgba(255, 255, 255, ${floodAlpha * 0.85})`;
+        ctx.lineWidth = 3;
+        for (let row = 0; row < 6; row++) {
+          const y = 250 + row * 48;
+          ctx.beginPath();
+          for (let x = -100; x < WORLD_W + 100; x += 60) {
+            const wx = x + STATE.flowOffset;
+            const wy = y + Math.sin((wx + row * 40) * 0.04) * 5;
+            if (x === -100) ctx.moveTo(wx, wy);
+            else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+
+      // Elevated Central Shingle Nest Island
+      ctx.fillStyle = '#e7e5e4';
+      ctx.strokeStyle = '#78716c';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(STATE.nest.x, STATE.nest.y + 4, 84, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawWaterBraid(points, width) {
+      // Deep glacial blue channel core
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      ctx.stroke();
+
+      // Brighter turquoise inner current
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = width * 0.55;
+      ctx.stroke();
+
+      // Animated whitewater ripples
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([14, 24]);
+      ctx.lineDashOffset = -STATE.flowOffset;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function drawBushes() {
+      STATE.bushes.forEach(bush => {
+        const sway = Math.sin(STATE.time * 2.4 + bush.swayOffset) * 2.5;
+        ctx.save();
+        ctx.translate(bush.x + sway, bush.y);
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(20, 83, 45, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(0, bush.r * 0.65, bush.r * 1.05, bush.r * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lush Green Foliage Clusters
+        const lobes = [
+          { dx: -11, dy: 3, r: bush.r * 0.68, col: '#15803d' },
+          { dx: 11, dy: 4, r: bush.r * 0.66, col: '#15803d' },
+          { dx: 0, dy: -6, r: bush.r * 0.78, col: '#16a34a' },
+          { dx: -5, dy: -2, r: bush.r * 0.52, col: '#22c55e' }
+        ];
+        lobes.forEach(l => {
+          ctx.fillStyle = l.col;
+          ctx.beginPath();
+          ctx.arc(l.dx, l.dy, l.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Orange & White native/lupin blossom dots for crisp visual warning
+        if (bush.hasFlowers) {
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.arc(-8, -8, 3.5, 0, Math.PI * 2);
+          ctx.arc(9, -5, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      });
+    }
+
+    function drawNestAndEggs() {
+      const n = STATE.nest;
+      ctx.save();
+      ctx.translate(n.x, n.y);
+
+      // Gravel scrape hollow
+      ctx.fillStyle = '#a8a29e';
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 34, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Nest rim twigs & pebbles
+      ctx.strokeStyle = '#57534e';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 32, 14, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 3 Speckled Camouflaged Eggs
+      n.eggs.forEach(egg => {
+        ctx.save();
+        ctx.translate(egg.dx, egg.dy);
+        ctx.rotate(egg.rot);
+
+        ctx.fillStyle = '#f5f5f4';
+        ctx.strokeStyle = '#57534e';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 6.5, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Brown/grey speckles
+        ctx.fillStyle = '#78716c';
+        ctx.beginPath();
+        ctx.arc(-2, -2, 1.4, 0, Math.PI * 2);
+        ctx.arc(2, 1, 1.6, 0, Math.PI * 2);
+        ctx.arc(-1, 3, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      });
+
+      // Protective Shelter Dome when Tarapirohe holds SPACE at the nest
+      if (n.shieldAlpha > 0.02 || STATE.bird.isHiding) {
+        const alpha = Math.max(n.shieldAlpha, STATE.bird.isHiding ? 0.75 : 0);
+        ctx.fillStyle = `rgba(22, 163, 74, ${alpha * 0.25})`;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 46, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawPredators() {
+      STATE.predators.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        const dir = p.vx >= 0 ? 1 : -1;
+        ctx.scale(dir, 1);
+
+        if (p.scared) {
+          ctx.globalAlpha = 0.75;
+        }
+
+        const hop = Math.abs(Math.sin(p.animPhase)) * 4;
+
+        if (p.type === 'stoat') {
+          // Slender brown & white stoat
+          ctx.translate(0, -hop);
+          ctx.fillStyle = '#78350f';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 18, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // White belly
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(2, 3, 12, 3.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Black-tipped tail
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-16, 0);
+          ctx.quadraticCurveTo(-26, -8, -30, -2);
+          ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(-30, -2, 3, 0, Math.PI * 2);
+          ctx.fill();
+          // Head & eye
+          ctx.fillStyle = '#78350f';
+          ctx.beginPath();
+          ctx.arc(17, -3, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.arc(19, -4, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.type === 'cat') {
+          // Feral predator cat
+          ctx.translate(0, -hop * 0.8);
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 20, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Tail
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(-18, -2);
+          ctx.quadraticCurveTo(-28, -16, -24, -22);
+          ctx.stroke();
+          // Head & pointed ears
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.arc(18, -6, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(13, -12);
+          ctx.lineTo(15, -20);
+          ctx.lineTo(19, -13);
+          ctx.moveTo(19, -13);
+          ctx.lineTo(22, -20);
+          ctx.lineTo(24, -11);
+          ctx.fill();
+          // Glowing orange eyes
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.arc(21, -7, 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Black-backed Gull (Karoro) aerial predator
+          const flap = Math.sin(p.animPhase * 1.4) * 14;
+          // Back wing
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.moveTo(-4, -2);
+          ctx.quadraticCurveTo(-12, -18 - flap, -24, -6 - flap);
+          ctx.lineTo(4, 0);
+          ctx.fill();
+          // White body
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 19, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Dark slate mantle
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.ellipse(-2, -3, 14, 5, 0, Math.PI, 0);
+          ctx.fill();
+          // Orange beak
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.moveTo(18, -2);
+          ctx.lineTo(28, 1);
+          ctx.lineTo(18, 3);
+          ctx.closePath();
+          ctx.fill();
+          // Front wing
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.moveTo(2, 0);
+          ctx.quadraticCurveTo(-8, -16 + flap, -22, -4 + flap);
+          ctx.lineTo(-6, 3);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      });
+    }
+
+    function drawTarapirohe() {
+      const b = STATE.bird;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.scale(b.facing, 1);
+
+      if (b.hurtFlash > 0 && Math.floor(b.hurtFlash * 16) % 2 === 0) {
+        ctx.globalAlpha = 0.55;
+      }
+
+      // Swoop speed aura
+      if (b.swoopTimer > 0) {
+        ctx.strokeStyle = '#f97316';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 28, -0.7, 0.7);
+        ctx.stroke();
+      }
+
+      const wingY = Math.sin(b.wingPhase) * (b.isHiding ? 3 : 15);
+
+      // Far wing
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath();
+      ctx.moveTo(-2, -3);
+      ctx.quadraticCurveTo(-10, -22 - wingY * 0.7, -24, -10 - wingY * 0.7);
+      ctx.lineTo(4, 0);
+      ctx.fill();
+
+      // Forked Tern Tail
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(-15, 0);
+      ctx.lineTo(-32, -7);
+      ctx.lineTo(-24, 1);
+      ctx.lineTo(-31, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Sleek Blue-Grey Body & White Belly
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 18, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(2, 3.5, 14, 5, 0, 0, Math.PI);
+      ctx.fill();
+
+      // Iconic Tarapirohe Jet-Black Cap & White Cheek Stripe
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(15, -5, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // White cheek streak
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(15, -1.5, 6, 2.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(17, -5.5, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(17.5, -5.5, 1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bright Orange Dagger Bill (Signature Tarapirohe trait!)
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(21, -6);
+      ctx.lineTo(35, -3.5);
+      ctx.lineTo(21, -1.5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Near wing
+      ctx.fillStyle = '#cbd5e1';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(3, -1);
+      ctx.quadraticCurveTo(-8, -20 + wingY, -25, -8 + wingY);
+      ctx.lineTo(-6, 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawEffects() {
+      // Chirp sonic rings
+      STATE.chirpRings.forEach(ring => {
+        ctx.strokeStyle = `rgba(249, 115, 22, ${ring.alpha})`;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // Feather & splash particles
+      STATE.particles.forEach(pt => {
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function drawWinCelebration() {
+      // Warm golden-white celebration glow around the safe nest
+      const pulse = 0.5 + 0.5 * Math.sin(STATE.winAnimTimer * 4);
+      const grad = ctx.createRadialGradient(
+        STATE.nest.x, STATE.nest.y, 12,
+        STATE.nest.x, STATE.nest.y, 130 + pulse * 20
+      );
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+      grad.addColorStop(0.5, 'rgba(249, 115, 22, 0.25)');
+      grad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(STATE.nest.x, STATE.nest.y, 150, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Confetti in strict Orange, Blue, Green, White palette
+      STATE.confetti.forEach(c => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.65);
+        ctx.restore();
+      });
+    }
+
+    // --------------------------------------------------------------------------
+    // 9. MAIN ANIMATION LOOP
+    // --------------------------------------------------------------------------
+    let lastTimestamp = performance.now();
+
+    function gameLoop(timestamp) {
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      update(dt);
+      render();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    // Initialize dimensions and kick off loop
+    resizeCanvas();
+    showScreen('START');
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
